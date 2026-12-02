@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="format-detection" content="telephone=no">
+    <title>CLVYoun 鲜果预定</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="top-logo">
+        <span class="logo-text">CLVYoun</span>
+        <span class="logo-sub">· 鲜果直供</span>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1 class="hero-title">夏日鲜果预定</h1>
+            <p class="hero-desc">三种时令鲜果 · 限量100斤/款 · 新鲜直达</p>
+        </section>
+
+        <section class="fruit-list" id="fruitList">
+            <!-- 水果卡片由JS动态生成 -->
+        </section>
+
+        <form id="orderForm" class="order-form" novalidate>
+            <section class="form-card">
+                <h2 class="form-title">👤 顾客信息</h2>
+                <div class="form-group">
+                    <label for="customerName">姓名 <span class="required">*</span></label>
+                    <input type="text" id="customerName" name="customerName" placeholder="请输入您的姓名" maxlength="20" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerPhone">联系电话 <span class="required">*</span></label>
+                    <input type="tel" id="customerPhone" name="customerPhone" placeholder="请输入11位手机号" pattern="^1[3-9]\d{9}$" maxlength="11" required>
+                </div>
+            </section>
+
+            <section class="form-card express-card">
+                <div class="express-toggle">
+                    <label class="switch">
+                        <input type="checkbox" id="needExpress">
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">需要快递配送</span>
+                </div>
+
+                <div class="express-fields" id="expressFields" hidden>
+                    <div class="form-group">
+                        <label for="receiverName">收件人姓名 <span class="required">*</span></label>
+                        <input type="text" id="receiverName" name="receiverName" placeholder="请输入收件人姓名" maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverPhone">收件人电话 <span class="required">*</span></label>
+                        <input type="tel" id="receiverPhone" name="receiverPhone" placeholder="请输入11位手机号" pattern="^1[3-9]\d{9}$" maxlength="11">
+                    </div>
+                    <div class="form-group">
+                        <label for="receiverAddress">收件地址 <span class="required">*</span></label>
+                        <textarea id="receiverAddress" name="receiverAddress" placeholder="请输入详细收件地址（省/市/区/街道/门牌号）" maxlength="100" rows="3"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <button type="submit" class="submit-btn" id="submitBtn">提交预定</button>
+            <button type="button" class="reset-hidden" id="resetAllBtn" title="重置库存（测试用）">重置</button>
+        </form>
+    </main>
+
+    <div class="toast" id="toast" hidden></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
